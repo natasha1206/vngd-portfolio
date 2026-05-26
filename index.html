@@ -786,68 +786,85 @@
             window.addEventListener("load", function() {
                 gsap.registerPlugin(ScrollTrigger);
 
-                // =========================================================
-                // 1. WORK / CASE STUDIES HORIZONTAL TIMELINE
-                // =========================================================
                 var workTrack = document.querySelector("#horizontal .panels");
                 var workSection = document.querySelector("#horizontal");
-
-                if (workTrack && workSection) {
-                    try {
-                        gsap.to(workTrack, {
-                            x: function() {
-                                return -(workTrack.scrollWidth - window.innerWidth);
-                            },
-                            ease: "none",
-                            scrollTrigger: {
-                                trigger: workSection,
-                                pin: true,
-                                scrub: 1,
-                                start: "top top",
-                                end: function() {
-                                    return "+=" + (workTrack.scrollWidth - window.innerWidth);
-                                },
-                                invalidateOnRefresh: true
-                            }
-                        });
-                    } catch (e) { console.warn("Work track layout issue:", e); }
-                }
-
-                // =========================================================
-                // 2. JOURNAL HORIZONTAL SCROLLING
-                // =========================================================
                 var journalTrack = document.querySelector("#journal .journal-panels");
                 var journalSection = document.querySelector("#journal");
                 var progressBar = document.querySelector("#journal-progress");
 
-                if (journalTrack && journalSection) {
-                    try {
-                        gsap.to(journalTrack, {
-                            x: function() {
-                                return -(journalTrack.scrollWidth - window.innerWidth);
-                            },
-                            ease: "none",
-                            scrollTrigger: {
-                                trigger: journalSection,
-                                pin: true,
-                                scrub: 1,
-                                start: "top top",
-                                end: function() {
-                                    return "+=" + (journalTrack.scrollWidth - window.innerWidth);
-                                },
-                                invalidateOnRefresh: true,
-                                onUpdate: function(self) {
-                                    if (progressBar) {
-                                        gsap.set(progressBar, { width: (self.progress * 100) + "%" });
-                                    }
-                                }
-                            }
-                        });
-                    } catch (e) { console.warn("Journal horizontal scroll issue:", e); }
-                }
+                // Initialize GSAP Responsive Media Controller
+                var mm = gsap.matchMedia();
 
                 // =========================================================
-                // 3. ADDED: BRIEFING FORM OVERLAY SYSTEM CONTROLLER
+                // 1 & 2. DESKTOP SCROLL INFRASTRUCTURE (Screens >= 768px)
+                // =========================================================
+                mm.add("(min-width: 768px)", function() {
+                    
+                    // Work / Case Studies Pinned Horizontal Track
+                    if (workTrack && workSection) {
+                        try {
+                            gsap.to(workTrack, {
+                                x: function() {
+                                    return -(workTrack.scrollWidth - window.innerWidth);
+                                },
+                                ease: "none",
+                                scrollTrigger: {
+                                    trigger: workSection,
+                                    pin: true,
+                                    scrub: 1,
+                                    start: "top top",
+                                    end: function() {
+                                        return "+=" + (workTrack.scrollWidth - window.innerWidth);
+                                    },
+                                    invalidateOnRefresh: true
+                                }
+                            });
+                        } catch (e) { console.warn("Work track layout issue:", e); }
+                    }
+
+                    // Journal / Manifesto Pinned Horizontal Track
+                    if (journalTrack && journalSection) {
+                        try {
+                            gsap.to(journalTrack, {
+                                x: function() {
+                                    return -(journalTrack.scrollWidth - window.innerWidth);
+                                },
+                                ease: "none",
+                                scrollTrigger: {
+                                    trigger: journalSection,
+                                    pin: true,
+                                    scrub: 1,
+                                    start: "top top",
+                                    end: function() {
+                                        return "+=" + (journalTrack.scrollWidth - window.innerWidth);
+                                    },
+                                    invalidateOnRefresh: true,
+                                    onUpdate: function(self) {
+                                        if (progressBar) {
+                                            gsap.set(progressBar, { width: (self.progress * 100) + "%" });
+                                        }
+                                    }
+                                }
+                            });
+                        } catch (e) { console.warn("Journal horizontal scroll issue:", e); }
+                    }
+
+                    // Cleanup routine: resets progress bar if window scales below breakpoint
+                    return function() {
+                        if (progressBar) gsap.set(progressBar, { width: "0%" });
+                    };
+                });
+
+                // =========================================================
+                // MOBILE STATE LOCKS (Screens < 768px)
+                // =========================================================
+                mm.add("(max-width: 767px)", function() {
+                    // ScrollTriggers are bypassed automatically. 
+                    // Elements layout and scroll smoothly down the page vertically.
+                });
+
+                // =========================================================
+                // 3. CHAMELEON BRIEFING FORM OVERLAY SYSTEM CONTROLLER
                 // =========================================================
                 var modal = document.querySelector("#briefing-modal");
                 var modalPanel = document.querySelector("#briefing-modal > div:nth-child(2)");
@@ -856,8 +873,27 @@
                 var closingZone = document.querySelector(".closing-zone");
                 var briefingForm = document.querySelector("#briefing-form");
 
-                function openModal() {
+                // Text Swap Elements
+                var modalLabel = document.querySelector("#modal-label");
+                var modalTitle = document.querySelector("#modal-title");
+                var modalSubmit = document.querySelector("#modal-submit");
+
+                function openModal(e) {
                     if (!modal) return;
+
+                    // Check button string content to update headings dynamically
+                    var buttonText = e.currentTarget.textContent.trim().toLowerCase();
+
+                    if (buttonText.includes("slot")) {
+                        if (modalLabel) modalLabel.textContent = "// RESERVATION PROTOCOL";
+                        if (modalTitle) modalTitle.textContent = "Secure Your Slot";
+                        if (modalSubmit) modalSubmit.textContent = "Transmit Slot Reservation →";
+                    } else {
+                        if (modalLabel) modalLabel.textContent = "// PROJECT INITIATION";
+                        if (modalTitle) modalTitle.textContent = "Begin Briefing";
+                        if (modalSubmit) modalSubmit.textContent = "Submit Briefing Request →";
+                    }
+
                     modal.classList.remove("invisible", "opacity-0", "pointer-events-none");
                     if (modalPanel) modalPanel.classList.remove("translate-x-12");
                 }
@@ -888,7 +924,7 @@
                 }
 
                 // =========================================================
-                // Clean up global positioning caches
+                // REFRESH GLOBAL POSITIONING SYSTEM
                 // =========================================================
                 ScrollTrigger.refresh();
             });
