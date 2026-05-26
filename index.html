@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VANGUARD • We Architect Unapologetic Reputations</title>
+    <meta name="description" content="VANGUARD is a luxury public relations studio for founders, houses, and cultural movements who refuse to whisper. Editorial, aggressive, unmistakably visible." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        /* Tailwind config mirrors src/styles.css design tokens */
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        bg: '#0D0D0D',
+                        fg: '#F5F5F5',
+                        accent: '#F59E0B',
+                        zinc: {
+                            850: '#151515'
+                        }
+                    },
+                    fontFamily: {
+                        display: ['Syne', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'ui-sans-serif', 'system-ui', 'sans-serif']
+                    },
+                    letterSpacing: {
+                        tighter: '-0.04em',
+                        tightest: '-0.06em'
+                    },
+                    boxShadow: {
+                        'amber-glow': '0 0 0 1px rgba(245,158,11,0.15), 0 20px 60px -20px rgba(245,158,11,0.35)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* * src/styles.css — global tokens & manual layers (kept inline per brief)
+         * Brand: pitch black #0D0D0D, off-white #F5F5F5, amber #F59E0B as structural accent.
+         * Headers: uppercase, tracking-tighter (-0.04em), leading ~0.9, Syne 700/800.
+        */
+
+        :root {
+            color-scheme: dark;
+            --bg: #0D0D0D;
+            --fg: #F5F5F5;
+            --accent: #F59E0B;
+        }
+
+        html { background: var(--bg); }
+        body { background: var(--bg); color: var(--fg); }
+
+        /* Text stroke for the “UNAPOLOGETIC” line — transparent fill, visible edge */
+        .text-stroke {
+            color: transparent;
+            -webkit-text-stroke: 1.25px var(--fg);
+            text-stroke: 1.25px var(--fg);
+            paint-order: stroke fill;
+        }
+        @media (min-width: 1024px) {
+            .text-stroke { -webkit-text-stroke: 1.5px var(--fg); text-stroke: 1.5px var(--fg); }
+        }
+
+        /* Sharp focus rings that feel editorial, not iOS blue */
+        :focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+            border-radius: 999px;
+        }
+
+        /* Lenis smooth-scroll helpers */
+        html.lenis { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto; }
+        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+
+        /* Subtle grain for depth on black — 0.03 opacity, no performance hit */
+        .grain::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23n)" opacity="0.035"/></svg>');
+            pointer-events: none;
+            mix-blend-mode: screen;
+        }
+
+        /* Horizontal track uses native flex; ScrollTrigger handles the translation */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+       /* Live Coverage Monitor Engine Styles */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.5); opacity: 0; }
+            50% { opacity: 0.25; }
+            100% { transform: scale(1.4); opacity: 0; }
+        }
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+        .ping-ring {
+            animation: pulse-ring 3s cubic-bezier(0.215, 0.610, 0.355, 1) infinite;
+        }
+        .monitor-scan::after {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(245, 158, 11, 0.03) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+            z-index: 2;
+            background-size: 100% 3px, 6px 100%;
+        }
+    </style>
+</head>
+
+<body class="bg-bg text-fg font-sans antialiased selection:bg-accent/20 selection:text-accent">
+    <header class="fixed top-0 inset-x-0 z-[100] backdrop-blur-[10px] bg-bg/70 border-b border-white/5">
+        <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 h-14 sm:h-16 flex items-center justify-between">
+            <a href="#" class="group inline-flex items-center gap-3">
+                <span class="grid place-items-center w-9 h-9 rounded-[10px] bg-white text-black font-display font-extrabold tracking-tightest leading-none">
+                    V
+                </span>
+                <span class="font-display font-800 text-[13px] sm:text-[14px] leading-none tracking-tighter uppercase">
+                    VNGD.<span class="text-white/40 ml-1">PR</span>
+                </span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-2" aria-label="Primary">
+                <a href="#horizontal" class="px-3.5 py-1.5 rounded-full border border-white/10 text-[10.5px] sm:text-xs tracking-[0.18em] uppercase hover:border-white/20 hover:bg-white/[0.04] transition-colors">Work</a>
+                <a href="#discipline" class="px-3.5 py-1.5 rounded-full border border-white/10 text-[10.5px] sm:text-xs tracking-[0.18em] uppercase hover:border-white/20 hover:bg-white/[0.04] transition-colors">Discipline</a>
+                <a href="#journal" class="px-3.5 py-1.5 rounded-full border border-white/10 text-[10.5px] sm:text-xs tracking-[0.18em] uppercase hover:border-white/20 hover:bg-white/[0.04] transition-colors">Journal</a>
+                <button class="trigger-briefing group inline-flex items-center gap-3 pl-5 pr-4 h-12 rounded-full bg-accent text-black font-semibold tracking-[0.18em] text-[11px] sm:text-xs uppercase shadow-amber-glow hover:translate-y-[1px] transition-transform cursor-pointer">
+                    Begin Briefing
+                    <span class="grid place-items-center w-8 h-8 rounded-full bg-black text-white group-hover:translate-x-0.5 transition-transform">→</span>
+                </button>
+            </nav>
+
+            <button id="menuBtn" class="md:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 text-[11px] tracking-[0.18em] uppercase">
+                Menu
+                <span class="w-3.5 h-px bg-white/70 block relative after:absolute after:inset-x-0 after:top-1.5 after:h-px after:bg-white/70"></span>
+            </button>
+        </div>
+
+        <div id="mobileMenu" class="md:hidden hidden border-t border-white/5 bg-bg/95 backdrop-blur">
+            <div class="px-4 py-3 flex flex-wrap gap-2">
+                <a href="#horizontal" class="px-3 py-1.5 rounded-full border border-white/10 text-[11px] tracking-[0.18em] uppercase">Work</a>
+                <a href="#discipline" class="px-3 py-1.5 rounded-full border border-white/10 text-[11px] tracking-[0.18em] uppercase">Discipline</a>
+                <a href="#journal" class="px-3 py-1.5 rounded-full border border-white/10 text-[11px] tracking-[0.18em] uppercase">Journal</a>
+                <button class="trigger-briefing group inline-flex items-center gap-3 pl-5 pr-4 h-12 rounded-full bg-accent text-black font-semibold tracking-[0.18em] text-[11px] sm:text-xs uppercase shadow-amber-glow hover:translate-y-[1px] transition-transform cursor-pointer">
+                    Begin Briefing
+                    <span class="grid place-items-center w-8 h-8 rounded-full bg-black text-white group-hover:translate-x-0.5 transition-transform">→</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="luxy">
+        <section class="relative min-h-[92svh] md:min-h-screen flex items-end grain overflow-hidden">
+            
+            <div class="absolute inset-0 opacity-[0.03] z-[2]" style="background-image: linear-gradient(white 1px, transparent 1px), linear-gradient(90deg, white 1px, transparent 1px); background-size: 72px 72px, 72px 72px;"></div>
+
+                <div class="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 min-h-screen flex flex-col justify-between pt-24 lg:pt-32 pb-8 w-full z-[10]">
+                    
+                    <div></div>
+
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-12 lg:gap-8 w-full my-auto">
+
+                        <div class="w-full lg:w-[52%] max-w-[1200px]">
+                            <div class="text-[10px] sm:text-xs tracking-[0.28em] uppercase text-white/60 flex items-center gap-3 mb-16">
+                                <span class="inline-flex h-px w-10 bg-white/20"></span>
+                                Luxury Communications • Paris • New York • Dubai
+                            </div>
+                            
+                            <h1 class="font-display font-800 uppercase tracking-tighter leading-[0.97] text-[10vw] sm:text-[8.5vw] lg:text-[5.8vw] xl:text-[5.2vw] mb-8">
+                                <span class="hero-line block overflow-hidden">
+                                    <span class="line-inner block will-change-transform">WE ARCHITECT</span>
+                                </span>
+                                <span class="hero-line block overflow-hidden">
+                                    <span class="line-inner block will-change-transform text-stroke">UNAPOLOGETIC</span>
+                                </span>
+                                <span class="hero-line block overflow-hidden">
+                                    <span class="line-inner block will-change-transform text-accent">REPUTATIONS.</span>
+                                </span>
+                            </h1>
+                            
+                            <div class="mt-6 max-w-[820px] flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
+                                <p class="hero-sub opacity-0 text-[14px] sm:text-[15px] lg:text-[17px] leading-[1.45] text-white/75 font-normal max-w-[42ch]">
+                                    We are VANGUARD. A deliberately small council of operators who build cultural 
+                                    gravity for founders, maisons, and movements. No filler decks. No spray-and-pray. 
+                                    Only calibrated visibility that compounds.
+                                </p>
+                                <div class="hero-sub opacity-0 flex items-center gap-5 pl-0 sm:pl-6 border-l-0 sm:border-l border-white/10 flex-shrink-0">
+                                    <div>
+                                        <div class="text-[10px] tracking-[0.28em] uppercase text-white/50">Founded</div>
+                                        <div class="mt-1 font-display text-2xl leading-none tracking-tight">2017</div>
+                                    </div>
+                                    <div class="h-10 w-px bg-white/10 hidden sm:block"></div>
+                                    <div>
+                                        <div class="text-[10px] tracking-[0.28em] uppercase text-white/50">Avg. Share-of-Voice Lift</div>
+                                        <div class="mt-1 font-display text-2xl leading-none tracking-tight">+314<span class="text-accent">%</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="w-full lg:w-[44%]">
+                            <div class="relative aspect-[16/10] rounded-[20px] overflow-hidden border border-white/10 bg-zinc-950 shadow-2xl group w-full" style="min-height: 340px;">
+
+                                <div class="absolute inset-0 z-10 w-full h-full bg-black">
+                                    <img 
+                                        src="assets/img/hero-image.jpg" 
+                                        class="w-full h-full object-cover opacity-50 transition-transform duration-1000 group-hover:scale-105" 
+                                        style="display: block; width: 100%; height: 100%; object-fit: cover;"
+                                        alt="Studio Strategic Perspective"
+                                    >
+                                </div>
+
+                                <div class="absolute inset-0 z-20 pointer-events-none p-5 sm:p-6 flex flex-col justify-between font-mono text-[9px] tracking-[0.25em] text-white/40 uppercase">
+                                    <div class="flex justify-between items-center">
+                                        <div>WORKSPACE BRIEF // PERSPECTIVE</div>
+                                        <div class="text-accent/70 font-medium">[ CONTEXT_SECURE ]</div>
+                                    </div>
+
+                                    <div class="flex justify-between items-center border-t border-white/5 pt-4">
+                                        <div>PARIS ARRONDISSEMENT</div>
+                                        <div>© 2026 MATRICES</div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="w-full flex justify-between items-center font-mono text-[10px] tracking-widest text-white/40 uppercase pt-4 border-t border-white/5 mt-auto">
+                        <div class="flex items-center gap-2">
+                            <span>↓</span> SCROLL TO INTERROGATE THE WORK
+                        </div>
+                        <div>
+                            HORIZONTAL GALLERY PINNED • 3 PANELS
+                        </div>
+                    </div>
+
+                </div>
+        </section>
+
+        <section id="horizontal" class="relative bg-bg">
+            <div class="panels flex w-[300vw] will-change-transform">
+                <article class="w-screen h-[100svh] min-h-[680px] border-t border-white/5 relative flex items-center flex-shrink-0">
+                    <div class="absolute inset-0 opacity-[0.02] [background:radial-gradient(600px_300px_at_20%_10%,#fff,transparent),radial-gradient(400px_200px_at_80%_90%,#F59E0B,transparent)]"></div>
+
+                    <div class="relative mx-auto max-w-[1440px] px-6 sm:px-12 lg:px-16 w-full grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+                        <div class="space-y-5">
+                            <div class="inline-flex items-center gap-3 text-[10px] tracking-[0.28em] uppercase text-white/60">
+                                <span class="w-10 h-px bg-accent/70"></span>
+                                Case Study 01 • Paris
+                            </div>
+                            <h2 class="font-display font-800 uppercase tracking-tighter leading-[0.9] text-[56px] sm:text-[72px] lg:text-[84px]">
+                                MONOLITH
+                                <span class="block text-white/40">/ SS ’25</span>
+                            </h2>
+                            <p class="text-[15px] sm:text-[16px] leading-[1.6] text-white/70 max-w-[48ch]">
+                                Zero-paid launch for a quiet luxury maison. We engineered scarcity through 
+                                architectural press, 1:1 editor salons, and a forensic narrative on atelier 
+                                mathematics. Result: 11-minute sell-through, 38 tier-one placements, 
+                                and a permanent wholesale repricing.
+                            </p>
+                            <div class="pt-2 grid grid-cols-3 gap-4 max-w-md">
+                                <div class="rounded-[14px] border border-white/10 bg-white/[0.02] p-3">
+                                    <div class="text-[10px] uppercase tracking-[0.2em] text-white/50">Press</div>
+                                    <div class="mt-1 font-display text-2xl leading-none">38</div>
+                                    <div class="text-[10px] text-white/50">Tier-1 features</div>
+                                </div>
+                                <div class="rounded-[14px] border border-white/10 bg-white/[0.02] p-3">
+                                    <div class="text-[10px] uppercase tracking-[0.2em] text-white/50">Sell-through</div>
+                                    <div class="mt-1 font-display text-2xl leading-none">11<span class="text-accent">m</span></div>
+                                    <div class="text-[10px] text-white/50">Drop window</div>
+                                </div>
+                                <div class="rounded-[14px] border border-white/10 bg-white/[0.02] p-3">
+                                    <div class="text-[10px] uppercase tracking-[0.2em] text-white/50">SOV</div>
+                                    <div class="mt-1 font-display text-2xl leading-none">+429%</div>
+                                    <div class="text-[10px] text-white/50">Category week</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <figure class="relative aspect-[16/10] rounded-[20px] overflow-hidden border border-white/10 bg-zinc-900 shadow-2xl group w-full">
+                                <div class="absolute inset-0 z-0 overflow-hidden bg-black">
+                                    <img 
+                                        src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1200&q=80" 
+                                        class="w-full h-full object-cover opacity-50 mix-blend-luminosity filter contrast-125 transition-transform duration-700 group-hover:scale-105" 
+                                        alt="Monolith Press Proof Sheet"
+                                    >
+                                </div>
+
+                                <div class="absolute inset-0 z-10 pointer-events-none bg-[linear-gradient(transparent_0,transparent_31px,rgba(255,255,255,0.03)_32px),linear-gradient(90deg,transparent_0,transparent_31px,rgba(255,255,255,0.03)_32px)] bg-[size:32px_32px]">
+                                    <div class="absolute inset-0 bg-gradient-to-br from-amber-500/10 via-transparent to-transparent"></div>
+
+                                    <div class="absolute top-4 left-4 pointer-events-auto inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/80 border border-white/10 text-[10px] tracking-[0.24em] uppercase font-mono">
+                                        LOOK 03 • ATELIER NUMÉRIQUE
+                                    </div>
+                                    <div class="absolute bottom-4 right-4 pointer-events-auto px-3 py-1.5 rounded-full bg-white text-black text-[10px] font-semibold tracking-[0.2em] uppercase font-mono">
+                                        VNGD • PRIVATE VIEW
+                                    </div>
+                                </div>
+
+                                <figcaption class="absolute bottom-0 inset-x-0 z-20 p-4 sm:p-5 bg-gradient-to-t from-black via-black/80 to-transparent text-[10px] tracking-[0.24em] uppercase text-white/70 font-mono">
+                                    MONOLITH SS’25 — Press proof sheet / Salon hung at 19 rue de Grenelle. Not for resale.
+                                </figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </article>
+                
+                <article class="w-screen h-[100svh] min-h-[680px] border-t border-white/5 relative flex items-center flex-shrink-0">
+                    <div class="absolute inset-0 opacity-[0.02] [background:radial-gradient(600px_300px_at_20%_10%,#fff,transparent),radial-gradient(400px_200px_at_80%_90%,#3B82F6,transparent)]"></div>
+                    <div class="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 w-full grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+
+                        <div class="lg:col-span-5">
+                            <div class="inline-flex items-center gap-3 text-[10px] tracking-[0.28em] uppercase text-white/60">
+                                <span class="w-10 h-px bg-accent/70"></span>
+                                Case Study 02 • Global
+                            </div>
+                            <h2 class="mt-5 font-display font-800 uppercase tracking-tighter leading-[0.9] text-[56px] sm:text-[72px] lg:text-[84px]">
+                                AETHERIUM
+                                <span class="block text-white/40">/ ARCHIVE</span>
+                            </h2>
+                            <p class="mt-5 text-[15px] sm:text-[16px] leading-[1.6] text-white/70 max-w-[56ch]">
+                                Deploying autonomous liquidity interfaces and cryptographic telemetry structures for next-generation decentralized asset distribution networks. Result: $84M TVL delta shifts, automated multi-node grid architecture, and a flawless protocol sync framework.
+                            </p>
+                            <div class="mt-8 grid grid-cols-3 gap-4 max-w-md">
+                                <div class="rounded-[14px] border border-white/10 bg-white/[0.02] p-3">
+                                    <div class="text-[10px] uppercase tracking-[0.2em] text-white/50">Nodes</div>
+                                    <div class="mt-1 font-display text-2xl leading-none">1.4k</div>
+                                    <div class="text-[10px] text-white/50">Active anchors</div>
+                                </div>
+                                <div class="rounded-[14px] border border-white/10 bg-white/[0.02] p-3">
+                                    <div class="text-[10px] uppercase tracking-[0.2em] text-white/50">TVL Delta</div>
+                                    <div class="mt-1 font-display text-2xl leading-none">+$84<span class="text-accent">m</span></div>
+                                    <div class="text-[10px] text-white/50">Liquidity scale</div>
+                                </div>
+                                <div class="rounded-[14px] border border-white/10 bg-white/[0.02] p-3">
+                                    <div class="text-[10px] uppercase tracking-[0.2em] text-white/50">Uptime</div>
+                                    <div class="mt-1 font-display text-2xl leading-none">99.9%</div>
+                                    <div class="text-[10px] text-white/50">Protocol load</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-7">
+                            <figure class="relative aspect-[16/10] rounded-[20px] overflow-hidden border border-white/10 bg-zinc-900 shadow-2xl group">
+                                <div class="absolute inset-0 z-0 overflow-hidden bg-black">
+                                    <img 
+                                        src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80" 
+                                        class="w-full h-full object-cover opacity-30 mix-blend-luminosity filter contrast-125 transition-transform duration-700 group-hover:scale-105" 
+                                        alt="Aetherium Network Proof Sheet"
+                                    >
+                                </div>
+
+                                <div class="absolute inset-0 z-10 pointer-events-none bg-[linear-gradient(transparent_0,transparent_31px,rgba(255,255,255,0.03)_32px),linear-gradient(90deg,transparent_0,transparent_31px,rgba(255,255,255,0.03)_32px)] bg-[size:32px_32px]">
+                                    <div class="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-transparent to-transparent"></div>
+
+                                    <div class="absolute top-4 left-4 pointer-events-auto inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/80 border border-white/10 text-[10px] tracking-[0.24em] uppercase font-mono">
+                                        CORE_NET.ENGINE // SYS_STATUS
+                                    </div>
+                                    <div class="absolute bottom-4 right-4 pointer-events-auto px-3 py-1.5 rounded-full bg-white text-black text-[10px] font-semibold tracking-[0.2em] uppercase font-mono">
+                                        AETH • SOURCE SECURE
+                                    </div>
+                                </div>
+
+                                <figcaption class="absolute bottom-0 inset-x-0 z-20 p-4 sm:p-5 bg-gradient-to-t from-black via-black/80 to-transparent text-[10px] tracking-[0.24em] uppercase text-white/70 font-mono">
+                                    AETHERIUM NETWORK — Cryptographic proof sheet / Alpha ledger node tracking. Internal use only.
+                                </figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </article>
+                
+                <article class="w-screen h-[100svh] min-h-[680px] border-t border-white/5 relative flex items-center flex-shrink-0">
+                    <div class="absolute inset-0 opacity-[0.02] [background:radial-gradient(600px_300px_at_20%_10%,#fff,transparent),radial-gradient(400px_200px_at_80%_90%,#10B981,transparent)]"></div>
+                    <div class="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 w-full grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+
+                        <div class="lg:col-span-5">
+                            <div class="inline-flex items-center gap-3 text-[10px] tracking-[0.28em] uppercase text-white/60">
+                                <span class="w-10 h-px bg-accent/70"></span>
+                                Case Study 03 • Hybrid
+                            </div>
+                            <h2 class="mt-5 font-display font-800 uppercase tracking-tighter leading-[0.9] text-[56px] sm:text-[72px] lg:text-[84px]">
+                                SYNAPSE
+                                <span class="block text-white/40">/ AGENTIC</span>
+                            </h2>
+                            <p class="mt-5 text-[15px] sm:text-[16px] leading-[1.6] text-white/70 max-w-[56ch]">
+                                Engineering high-performance agentic middleware and custom automated extraction pipelines. Orchestrating semantic analysis routines and lightning-fast logging matrices across disparate database endpoints.
+                            </p>
+                            <div class="mt-8 grid grid-cols-3 gap-4 max-w-md">
+                                <div class="rounded-[14px] border border-white/10 bg-white/[0.02] p-3">
+                                    <div class="text-[10px] uppercase tracking-[0.2em] text-white/50">Tasks Executed</div>
+                                    <div class="mt-1 font-display text-2xl leading-none">4.2m</div>
+                                    <div class="text-[10px] text-white/50">Automated routines</div>
+                                </div>
+                                <div class="rounded-[14px] border border-white/10 bg-white/[0.02] p-3">
+                                    <div class="text-[10px] uppercase tracking-[0.2em] text-white/50">Latency Delta</div>
+                                    <div class="mt-1 font-display text-2xl leading-none">-180<span class="text-accent">ms</span></div>
+                                    <div class="text-[10px] text-white/50">Query optimization</div>
+                                </div>
+                                <div class="rounded-[14px] border border-white/10 bg-white/[0.02] p-3">
+                                    <div class="text-[10px] uppercase tracking-[0.2em] text-white/50">Success Rate</div>
+                                    <div class="mt-1 font-display text-2xl leading-none">99.9%</div>
+                                    <div class="text-[10px] text-white/50">Agentic accuracy</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-7">
+                            <figure class="relative aspect-[16/10] rounded-[20px] overflow-hidden border border-white/10 bg-zinc-900 shadow-2xl group">
+                                <div class="absolute inset-0 z-0 overflow-hidden bg-black">
+                                    <img 
+                                        src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80" 
+                                        class="w-full h-full object-cover opacity-25 mix-blend-luminosity filter contrast-125 transition-transform duration-700 group-hover:scale-105" 
+                                        alt="Synapse Automation Network Grid"
+                                    >
+                                </div>
+
+                                <div class="absolute inset-0 z-10 pointer-events-none bg-[linear-gradient(transparent_0,transparent_31px,rgba(255,255,255,0.03)_32px),linear-gradient(90deg,transparent_0,transparent_31px,rgba(255,255,255,0.03)_32px)] bg-[size:32px_32px]">
+                                    <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/10 via-transparent to-transparent"></div>
+
+                                    <div class="absolute top-4 left-4 pointer-events-auto inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/80 border border-white/10 text-[10px] tracking-[0.24em] uppercase font-mono">
+                                        SYS_AGENT.LOG // INTERFACE
+                                    </div>
+                                    <div class="absolute bottom-4 right-4 pointer-events-auto px-3 py-1.5 rounded-full bg-white text-black text-[10px] font-semibold tracking-[0.2em] uppercase font-mono">
+                                        SYN • ROUTING SECURE
+                                    </div>
+                                </div>
+
+                                <figcaption class="absolute bottom-0 inset-x-0 z-20 p-4 sm:p-5 bg-gradient-to-t from-black via-black/80 to-transparent text-[10px] tracking-[0.24em] uppercase text-white/70 font-mono">
+                                    SYNAPSE CORE — Automated pipeline matrix / Execution telemetry log. Internal use only.
+                                </figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </article>
+        </section>
+
+                <section id="discipline" class="relative w-full bg-black border-t border-white/5 py-24 lg:py-32 z-10 overflow-hidden">
+                    <div class="absolute inset-0 opacity-[0.035] bg-[linear-gradient(to_right,#fff_1px,transparent_1px)] bg-[size:140px_100%] pointer-events-none"></div>
+
+                    <div class="relative mx-auto max-w-[1440px] px-6 sm:px-12 lg:px-16 w-full">
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 max-w-[1200px] mx-auto">
+                            
+                            <div class="lg:col-span-5 lg:sticky lg:top-32 h-fit space-y-6">
+                                <div class="inline-flex items-center gap-3 text-[10px] tracking-[0.28em] uppercase text-white/60">
+                                    <span class="w-10 h-px bg-white/30"></span>
+                                    Our Method • No Moodboards
+                                </div>
+                                
+                                <h2 class="font-display font-800 uppercase tracking-tighter leading-[0.88] text-[42px] sm:text-[56px] lg:text-[64px] xl:text-[72px]">
+                                    THE DISRUPTION
+                                    <span class="block text-accent">PHASE</span>
+                                </h2>
+
+                                <div class="flex flex-wrap items-center gap-2 pt-6 text-[9px] tracking-[0.24em] uppercase text-white/50">
+                                    <span class="px-3 py-1.5 rounded-full border border-white/10 bg-white/[0.01]">No paid boosts</span>
+                                    <span class="px-3 py-1.5 rounded-full border border-white/10 bg-white/[0.01]">No influencer bundles</span>
+                                    <span class="px-3 py-1.5 rounded-full border border-white/10 bg-white/[0.01]">No awards bait</span>
+                                    <span class="px-3 py-1.5 rounded-full border border-accent/30 bg-accent/5 text-accent font-medium">Only gravity</span>
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-7 space-y-5 lg:space-y-6">
+
+                                <div class="group rounded-[20px] border border-white/10 bg-white/[0.02] p-6 sm:p-8 hover:border-accent/40 hover:bg-white/[0.04] transition-all duration-300">
+                                    <div class="flex items-start justify-between gap-4">
+                                        <div class="font-mono text-[10px] tracking-[0.24em] uppercase text-accent font-medium">01 // [ PHASE_INIT ]</div>
+                                        <div class="text-right">
+                                            <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-white/40">Weeks 0-2</div>
+                                        </div>
+                                    </div>
+                                    <h3 class="mt-4 font-display text-[24px] sm:text-[28px] leading-[0.95] tracking-tighter uppercase text-white group-hover:text-accent transition-colors">
+                                        Positioning Strike
+                                    </h3>
+                                    <p class="mt-4 text-[14px] leading-[1.65] text-white/70 max-w-[54ch]">
+                                        Interviews with founders, clients, and critics. We isolate the one true tension the market will pay to resolve. Then we write the single paragraph that anchors every placement for 12 months.
+                                    </p>
+                                </div>
+
+                                <div class="group rounded-[20px] border border-white/10 bg-white/[0.02] p-6 sm:p-8 hover:border-accent/40 hover:bg-white/[0.04] transition-all duration-300">
+                                    <div class="flex items-start justify-between gap-4">
+                                        <div class="font-mono text-[10px] tracking-[0.24em] uppercase text-accent font-medium">02 // [ FORCE_MULT ]</div>
+                                        <div class="text-right">
+                                            <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-white/40">Weeks 3-6</div>
+                                        </div>
+                                    </div>
+                                    <h3 class="mt-4 font-display text-[24px] sm:text-[28px] leading-[0.95] tracking-tighter uppercase text-white group-hover:text-accent transition-colors">
+                                        Editorial Weaponry
+                                    </h3>
+                                    <p class="mt-4 text-[14px] leading-[1.65] text-white/70 max-w-[54ch]">
+                                        Bespoke data, atelier visits, contrarian op-eds. We manufacture scarcity of access so editors fight for the story, not the other way around.
+                                    </p>
+                                </div>
+
+                                <div class="group rounded-[20px] border border-white/10 bg-white/[0.02] p-6 sm:p-8 hover:border-accent/40 hover:bg-white/[0.04] transition-all duration-300">
+                                    <div class="flex items-start justify-between gap-4">
+                                        <div class="font-mono text-[10px] tracking-[0.24em] uppercase text-accent font-medium">03 // [ EXEC_LOCK ]</div>
+                                        <div class="text-right">
+                                            <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-white/40">Weeks 7-12</div>
+                                        </div>
+                                    </div>
+                                    <h3 class="mt-4 font-display text-[24px] sm:text-[28px] leading-[0.95] tracking-tighter uppercase text-white group-hover:text-accent transition-colors">
+                                        Compounding SOV
+                                    </h3>
+                                    <p class="mt-4 text-[14px] leading-[1.65] text-white/70 max-w-[54ch]">
+                                        We choreograph sequential exclusives, shadowing competitor moments, and own the narrative arc. Share of voice becomes pricing power.
+                                    </p>
+                                </div>
+
+                            </div> </div> </div>
+                </section>
+
+
+                <section id="journal" class="relative w-full min-h-[680px] bg-[#0D0D0D] overflow-hidden">
+                    <div class="journal-panels flex w-[300vw] h-[100svh] min-h-[680px] will-change-transform">
+                        <article class="w-screen min-w-[100vw] max-w-[100vw] h-full relative grid place-items-center text-center flex-shrink-0 bg-black overflow-hidden border-t border-white/5">
+                            <div class="absolute inset-0 pointer-events-none">
+                                <div class="absolute inset-0 opacity-[0.06] bg-[radial-gradient(800px_400px_at_50%_0%,#F59E0B,transparent_60%),radial-gradient(600px_300px_at_50%_100%,#fff,transparent_60%)]"></div>
+                                <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:100%_72px]"></div>
+                            </div>
+                            <div class="relative px-4 sm:px-6 z-10">
+                                <div class="inline-flex items-center gap-2 mx-auto px-3 py-1 rounded-full border border-white/15 bg-white/5 text-[10px] tracking-[0.28em] uppercase text-white/70">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-accent shadow-amber-glow"></span>
+                                    Limited Engagements • 4 Per Year
+                                </div>
+                                <h2 class="mt-6 font-display font-800 uppercase tracking-tighter leading-[0.85] text-[14vw] sm:text-[11vw] lg:text-[9vw] xl:text-[8vw]">
+                                    LET’S CONTORT
+                                    <span class="block">REALITY.</span>
+                                </h2>
+                                <p class="mx-auto mt-5 max-w-[720px] text-[14px] sm:text-[15px] leading-[1.7] text-white/70">
+                                    If you’re selling the ordinary, we’re not your studio. If you’re building a category, 
+                                    we’ll make the world adjust to you.
+                                </p>
+                                <div class="mt-9 flex items-center justify-center gap-3">
+                                    <button class="trigger-briefing group inline-flex items-center gap-3 pl-5 pr-4 h-12 rounded-full bg-accent text-black font-semibold tracking-[0.18em] text-[11px] sm:text-xs uppercase shadow-amber-glow hover:translate-y-[1px] transition-transform cursor-pointer">
+                                        Begin Briefing
+                                        <span class="grid place-items-center w-8 h-8 rounded-full bg-black text-white group-hover:translate-x-0.5 transition-transform">→</span>
+                                    </button>
+                                    <a href="#work" class="inline-flex h-12 items-center px-5 rounded-full border border-white/15 text-[11px] sm:text-xs uppercase tracking-[0.18em] hover:border-white/30 hover:bg-white/5 transition-colors">
+                                        See the work
+                                    </a>
+                                </div>
+                                <div class="mt-10 text-[10px] tracking-[0.24em] uppercase text-white/45">
+                                    Paris • New York • Dubai • Confidential by default
+                                </div>
+                            </div>
+                        </article>
+                        <!-- Duplicate the article for horizontal scroll effect (example, you can add more/different content) -->
+                        <article class="w-screen min-w-[100vw] max-w-[100vw] h-full flex-shrink-0 bg-black relative grid place-items-center border-t border-white/5 overflow-hidden">
+                            <div class="relative max-w-7xl mx-auto px-6 sm:px-12 grid grid-cols-1 lg:grid-cols-2 gap-12 text-left items-center z-10">
+                                
+                                <div>
+                                    <span class="text-[10px] tracking-[0.3em] uppercase text-amber-500 font-semibold block mb-4">// STUDIO STANCE</span>
+                                    <h3 class="font-display font-800 text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tighter leading-none text-white">
+                                        WE DO NOT <br>FOLLOW <br><span class="text-white/40">TRENDS.</span>
+                                    </h3>
+                                    <p class="mt-6 text-white/60 text-sm sm:text-base leading-relaxed max-w-md">
+                                        Trends dissolve in quarters. True market equity is built by imposing your brand's unique aesthetic identity onto the marketplace, making everyone else react to you.
+                                    </p>
+                                </div>
+
+                                <div class="space-y-8 border-l border-white/10 pl-6 lg:pl-12">
+                                    <div>
+                                        <span class="font-display text-amber-500/80 font-bold text-xs tracking-widest block mb-1">01 / RADICAL SYMMETRY</span>
+                                        <p class="text-white/70 text-xs sm:text-sm leading-relaxed">Every grid layout, typeface weight, and visual asset must serve a clear performance objective. If it doesn't add power, it is removed.</p>
+                                    </div>
+                                    <div>
+                                        <span class="font-display text-amber-500/80 font-bold text-xs tracking-widest block mb-1">02 / STEAL THE VIEW</span>
+                                        <p class="text-white/70 text-xs sm:text-sm leading-relaxed">Web design is an absolute battle for a user's attention span. We design interfaces that completely command the screen from the very first frame.</p>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </article>
+                        <article class="w-screen min-w-[100vw] max-w-[100vw] h-full flex-shrink-0 bg-[#0A0A0A] relative grid place-items-center text-center border-t border-white/5 overflow-hidden">
+    
+                            <div class="absolute inset-0 bg-[radial-gradient(500px_500px_at_50%_60%,rgba(245,158,11,0.03),transparent_70%)] pointer-events-none"></div>
+
+                            <div class="relative px-4 sm:px-6 z-10 max-w-3xl mx-auto">
+                                <span class="text-[10px] tracking-[0.4em] uppercase text-white/40 block mb-6">NEXT STEP</span>
+                                
+                                <h3 class="font-display font-800 uppercase tracking-tighter leading-[0.9] text-[8vw] sm:text-[6vw] lg:text-[5vw] text-white">
+                                    THE SLOTS ARE <br><span class="text-amber-500">FINITE.</span>
+                                </h3>
+                                
+                                <p class="mx-auto mt-6 max-w-lg text-[13px] sm:text-sm leading-relaxed text-white/60">
+                                    We operate exclusively as a dedicated growth and build partner, capping our production schedule to preserve absolute quality control. Let's see if our ambitions align.
+                                </p>
+
+                                <div class="mt-8">
+                                    <button class="trigger-briefing inline-flex items-center gap-3 px-6 h-12 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-400 font-semibold tracking-[0.2em] text-[11px] uppercase hover:bg-amber-500 hover:text-black transition-all duration-300 cursor-pointer">
+                                        Secure An Engagement Slot
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-3 text-[10px] tracking-[0.24em] uppercase text-white/50 z-20">
+                        <span>Scroll</span>
+                        <span class="w-28 h-px bg-white/15 overflow-hidden rounded-full">
+                            <span id="journal-progress" class="block h-full w-0 bg-accent"></span>
+                        </span>
+                        <span>Pin 3/3</span>
+                    </div>
+                </section>
+
+        <section class="border-y border-white/5 bg-zinc-850/50">
+            <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 py-10 sm:py-14 grid lg:grid-cols-12 gap-8 items-end">
+                <div class="lg:col-span-8">
+                    <p class="font-display font-700 uppercase tracking-tighter leading-[0.92] text-[32px] sm:text-[44px] lg:text-[56px] text-white">
+                        “Vanguard doesn’t pitch. They <span class="text-accent">position</span>. 
+                        We entered the room as a product. We left as a chapter.”
+                    </p>
+                </div>
+                <div class="lg:col-span-4 text-right lg:text-left">
+                    <div class="text-[10px] tracking-[0.28em] uppercase text-white/50">Chief Brand Officer</div>
+                    <div class="mt-1 text-sm text-white/80">MONOLITH PARIS • 2025</div>
+                </div>
+            </div>
+        </section>
+
+        <footer id="contact" class="border-t border-white/5">
+            <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 py-10 sm:py-14 flex flex-col lg:flex-row gap-10 lg:items-end lg:justify-between">
+                <div>
+                    <div class="font-display font-800 tracking-tighter leading-none text-[32px] sm:text-[40px] uppercase">
+                        VNGD<span class="text-white/30">.</span>
+                    </div>
+                    <div class="mt-3 text-xs tracking-[0.18em] uppercase text-white/50">
+                        Luxury Public Relations • Paris • New York • Dubai
+                    </div>
+                    <div class="mt-5 text-[11px] leading-relaxed text-white/50 max-w-[60ch]">
+                        © 2025 VANGUARD STUDIO SARL. Confidential inquiry only. We do not publish client lists.
+                        Practicing journalism-grade sourcing, zero astroturf, and absolute discretion.
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                    <a href="mailto:brief@vanguard.pr" class="px-4 py-2 rounded-full border border-white/15 text-xs uppercase tracking-[0.18em] hover:border-accent/50 hover:text-accent transition-colors">brief@vanguard.pr</a>
+                    <a href="#" class="px-4 py-2 rounded-full border border-white/10 text-xs uppercase tracking-[0.18em] hover:border-white/25 transition-colors">Instagram</a>
+                    <a href="#" class="px-4 py-2 rounded-full border border-white/10 text-xs uppercase tracking-[0.18em] hover:border-white/25 transition-colors">LinkedIn</a>
+                    <a href="#" class="px-4 py-2 rounded-full bg-white text-black text-xs uppercase tracking-[0.18em] font-semibold">Download Profile (PDF)</a>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+
+    <script>
+        /* * src/main.js — Global entry point.
+         * Initializes Lenis (heavy dampening) and orchestrates modules.
+         * NOTE: In a real repo these would be separate files. Kept inline per brief.
+        */
+
+        // Mobile menu toggle (tiny, no framework)
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (menuBtn) {
+            menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        }
+
+        // 1) LENIS — premium inertia, heavy dampening to feel “print editorial”
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), 
+            smoothWheel: true,
+            wheelMultiplier: 0.9,
+            touchMultiplier: 1.1,
+            infinite: false,
+        });
+
+        // Integrate Lenis with GSAP ticker & ScrollTrigger
+        lenis.on('scroll', () => ScrollTrigger.update());
+        gsap.ticker.add((time) => lenis.raf(time * 1000));
+        gsap.ticker.lagSmoothing(0); 
+
+        /* * src/animations/heroReveal.js — Split-text headline intro.
+         * Isolated to prevent script halts or layout shifting.
+        */
+        function initHeroReveal() {
+            const lines = document.querySelectorAll('.hero-line .line-inner');
+            const subs = document.querySelectorAll('.hero-sub');
+
+            if (!lines.length) return;
+
+            // 1. Instantly force the elements to be structurally visible to bypass sandbox delays
+            lines.forEach(line => {
+                line.style.opacity = "1";
+                line.style.transform = "translateY(140%)";
+                line.style.transition = "transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s ease";
+            });
+            subs.forEach(sub => {
+                sub.style.opacity = "0";
+                sub.style.transform = "translateY(15px)";
+                sub.style.transition = "transform 0.8s ease, opacity 0.8s ease";
+            });
+
+            // 2. Trigger premium slide reveal smoothly via native browser frames
+            requestAnimationFrame(() => {
+                setTimeout(() => {
+                    lines.forEach((line, i) => {
+                        setTimeout(() => {
+                            line.style.transform = "translateY(0%)";
+                        }, i * 80);
+                    });
+
+                    setTimeout(() => {
+                        subs.forEach((sub, i) => {
+                            setTimeout(() => {
+                                sub.style.opacity = "1";
+                                sub.style.transform = "translateY(0px)";
+                            }, i * 60);
+                        }, 200);
+                    });
+                }, 100);
+            });
+        }
+
+       
+
+        /* 4) Live Text Feed Ticker Data Stream Engine */
+        function initTelemetryTicker() {
+            const container = document.getElementById('telemetryTicker');
+            if (!container) return;
+
+            const logs = [
+                "&gt; ROUTING TIERS ONE EDITORIAL ACCESS...",
+                "&gt; CALIBRATING VISIBILITY COEFFICIENTS...",
+                "&gt; INGESTING CATEGORY VOLUME MATRIX...",
+                "&gt; SCARCITY ENGINE STATUS: ENFORCED",
+                "&gt; INTERCEPTING COMPETITOR MEDIA MOMENTS...",
+                "&gt; RE-INDEXING PERMANENT WHOLESALE VALUATION...",
+                "&gt; OUTBOUND PRESS PROOF HOOKED //Confidential",
+                "&gt; ARCHITECTING UNAPOLOGETIC NARRATIVE LOGS..."
+            ];
+
+            setInterval(() => {
+                const currentLines = Array.from(container.children);
+                if (currentLines.length >= 3) {
+                    currentLines[0].remove();
+                }
+                
+                const newLine = document.createElement('div');
+                newLine.className = 'truncate ' + (Math.random() > 0.4 ? 'text-accent/80' : 'text-white/60');
+                newLine.innerHTML = logs[Math.floor(Math.random() * logs.length)];
+                
+                container.appendChild(newLine);
+            }, 3500);
+        }
+
+        // Orchestrated lifecycle activation boot
+        document.addEventListener('DOMContentLoaded', () => {
+            initHeroReveal();
+            initHorizontalGallery();
+            initTelemetryTicker();
+            window.addEventListener('load', () => {
+                setTimeout(() => ScrollTrigger.refresh(), 300);
+            });
+        });
+
+        // Reduced motion accessibility guard
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            lenis.destroy();
+            gsap.set(['.hero-line .line-inner', '.hero-sub'], { clearProps: 'all', opacity: 1, yPercent: 0 });
+        }
+    </script>
+    <script>
+        (function() {
+            window.addEventListener("load", function() {
+                gsap.registerPlugin(ScrollTrigger);
+
+                // =========================================================
+                // 1. WORK / CASE STUDIES HORIZONTAL TIMELINE
+                // =========================================================
+                var workTrack = document.querySelector("#horizontal .panels");
+                var workSection = document.querySelector("#horizontal");
+
+                if (workTrack && workSection) {
+                    try {
+                        gsap.to(workTrack, {
+                            x: function() {
+                                return -(workTrack.scrollWidth - window.innerWidth);
+                            },
+                            ease: "none",
+                            scrollTrigger: {
+                                trigger: workSection,
+                                pin: true,
+                                scrub: 1,
+                                start: "top top",
+                                end: function() {
+                                    return "+=" + (workTrack.scrollWidth - window.innerWidth);
+                                },
+                                invalidateOnRefresh: true
+                            }
+                        });
+                    } catch (e) { console.warn("Work track layout issue:", e); }
+                }
+
+                // =========================================================
+                // 2. JOURNAL HORIZONTAL SCROLLING
+                // =========================================================
+                var journalTrack = document.querySelector("#journal .journal-panels");
+                var journalSection = document.querySelector("#journal");
+                var progressBar = document.querySelector("#journal-progress");
+
+                if (journalTrack && journalSection) {
+                    try {
+                        gsap.to(journalTrack, {
+                            x: function() {
+                                return -(journalTrack.scrollWidth - window.innerWidth);
+                            },
+                            ease: "none",
+                            scrollTrigger: {
+                                trigger: journalSection,
+                                pin: true,
+                                scrub: 1,
+                                start: "top top",
+                                end: function() {
+                                    return "+=" + (journalTrack.scrollWidth - window.innerWidth);
+                                },
+                                invalidateOnRefresh: true,
+                                onUpdate: function(self) {
+                                    if (progressBar) {
+                                        gsap.set(progressBar, { width: (self.progress * 100) + "%" });
+                                    }
+                                }
+                            }
+                        });
+                    } catch (e) { console.warn("Journal horizontal scroll issue:", e); }
+                }
+
+                // =========================================================
+                // 3. ADDED: BRIEFING FORM OVERLAY SYSTEM CONTROLLER
+                // =========================================================
+                var modal = document.querySelector("#briefing-modal");
+                var modalPanel = document.querySelector("#briefing-modal > div:nth-child(2)");
+                var openButtons = document.querySelectorAll(".trigger-briefing");
+                var closeButton = document.querySelector("#close-briefing");
+                var closingZone = document.querySelector(".closing-zone");
+                var briefingForm = document.querySelector("#briefing-form");
+
+                function openModal() {
+                    if (!modal) return;
+                    modal.classList.remove("invisible", "opacity-0", "pointer-events-none");
+                    if (modalPanel) modalPanel.classList.remove("translate-x-12");
+                }
+
+                function closeModal() {
+                    if (!modal) return;
+                    modal.classList.add("opacity-0", "pointer-events-none");
+                    if (modalPanel) modalPanel.classList.add("translate-x-12");
+                    setTimeout(function() {
+                        modal.classList.add("invisible");
+                    }, 300);
+                }
+
+                openButtons.forEach(function(btn) {
+                    btn.addEventListener("click", openModal);
+                });
+
+                if (closeButton) closeButton.addEventListener("click", closeModal);
+                if (closingZone) closingZone.addEventListener("click", closeModal);
+
+                if (briefingForm) {
+                    briefingForm.addEventListener("submit", function(e) {
+                        e.preventDefault();
+                        alert("Briefing transmitted successfully. The studio will review and contact you if parameters match execution requirements.");
+                        briefingForm.reset();
+                        closeModal();
+                    });
+                }
+
+                // =========================================================
+                // Clean up global positioning caches
+                // =========================================================
+                ScrollTrigger.refresh();
+            });
+        })();
+    </script>
+
+    <div id="briefing-modal" class="fixed inset-0 z-50 invisible opacity-0 transition-all duration-300 ease-out pointer-events-none">
+    
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-md closing-zone"></div>
+        
+        <div class="absolute inset-y-0 right-0 w-full max-w-xl bg-[#0D0D0D] border-l border-white/5 p-6 sm:p-10 flex flex-col justify-between overflow-y-auto shadow-2xl translate-x-12 transition-transform duration-300 ease-out">
+            
+            <div class="flex items-center justify-between border-b border-white/5 pb-6">
+                <div>
+                    <span class="text-[10px] tracking-[0.3em] uppercase text-amber-500 font-semibold block mb-1">// PROJECT INITIATION</span>
+                    <h3 class="font-display font-800 text-2xl uppercase tracking-tighter text-white">Begin Briefing</h3>
+                </div>
+                <button id="close-briefing" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-white/60 hover:text-white hover:border-white/20 transition-colors">
+                    ✕
+                </button>
+            </div>
+
+            <form id="briefing-form" class="space-y-6 my-8 flex-grow">
+                <div class="space-y-2">
+                    <label class="block text-[10px] tracking-[0.2em] uppercase text-white/50 font-medium">Your Name / Company</label>
+                    <input type="text" required class="w-full h-12 bg-white/5 border border-white/10 rounded-lg px-4 text-sm text-white focus:outline-none focus:border-amber-500/50 focus:bg-white/[0.07] transition-all">
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block text-[10px] tracking-[0.2em] uppercase text-white/50 font-medium">Direct Email Address</label>
+                    <input type="email" required class="w-full h-12 bg-white/5 border border-white/10 rounded-lg px-4 text-sm text-white focus:outline-none focus:border-amber-500/50 focus:bg-white/[0.07] transition-all">
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block text-[10px] tracking-[0.2em] uppercase text-white/50 font-medium">Objective Focus</label>
+                    <select class="w-full h-12 bg-[#141414] border border-white/10 rounded-lg px-4 text-sm text-white/80 focus:outline-none focus:border-amber-500/50 transition-all">
+                        <option value="category-design">Category Design & Strategy</option>
+                        <option value="web-development">High-Performance Web Development</option>
+                        <option value="automation">Custom Automation Infrastructure</option>
+                        <option value="other">Other High-Impact Venture</option>
+                    </select>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block text-[10px] tracking-[0.2em] uppercase text-white/50 font-medium">Briefly Outline The Ambition</label>
+                    <textarea rows="4" required placeholder="What reality are we contorting?" class="w-full bg-white/5 border border-white/10 rounded-lg p-4 text-sm text-white placeholder-white/20 focus:outline-none focus:border-amber-500/50 focus:bg-white/[0.07] transition-all resize-none"></textarea>
+                </div>
+
+                <button type="submit" class="w-full h-12 rounded-lg bg-amber-500 text-black font-semibold tracking-[0.2em] text-xs uppercase shadow-amber-glow hover:bg-amber-400 transition-colors mt-4">
+                    Submit Briefing Request →
+                </button>
+            </form>
+
+            <div class="text-[10px] tracking-widest text-white/30 uppercase text-center border-t border-white/5 pt-4">
+                🔒 Protected under absolute end-to-end studio confidentiality.
+            </div>
+        </div>
+    </div>
+</body>
+</html>
